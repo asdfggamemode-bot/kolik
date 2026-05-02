@@ -1,0 +1,709 @@
+﻿<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AVTO KOLIK SATU</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --gold:     #F5C200;
+  --gold2:    #FFD740;
+  --gold3:    #C49000;
+  --black:    #080808;
+  --dark:     #0F0F0F;
+  --card:     #131313;
+  --white:    #FFFFFF;
+  --muted:    #777;
+  --text:     #BBBBBB;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--black);color:var(--white);
+  font-family:'Montserrat',sans-serif;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+
+/* TOPBAR */
+.topbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:300;overflow:hidden;}
+.topbar-fill{
+  height:100%;
+  background:linear-gradient(90deg,transparent 0%,var(--gold3) 15%,var(--gold) 40%,var(--gold2) 50%,var(--gold) 60%,var(--gold3) 85%,transparent 100%);
+  background-size:300% 100%;
+  animation:bar 2.5s ease-in-out infinite;
+}
+@keyframes bar{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+
+/* CANVAS */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* PARTICLES */
+#pts{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
+.pt{
+  position:absolute;border-radius:50%;background:var(--gold);
+  animation:float linear infinite;opacity:0;
+}
+@keyframes float{
+  0%{transform:translateY(110vh) scale(0.5);opacity:0;}
+  10%{opacity:0.45;}90%{opacity:0.07;}
+  100%{transform:translateY(-10vh) scale(1.2);opacity:0;}
+}
+
+/* HERO */
+.hero{
+  position:relative;z-index:2;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:110px 24px 80px;
+  text-align:center;overflow:hidden;
+}
+.hero-glow{
+  position:absolute;top:-80px;left:50%;transform:translateX(-50%);
+  width:1000px;height:700px;
+  background:radial-gradient(ellipse,rgba(245,194,0,0.13) 0%,transparent 65%);
+  pointer-events:none;z-index:0;
+}
+
+/* LOGO */
+.logo-wrap{
+  position:relative;width:224px;height:224px;
+  margin:0 auto 48px;z-index:1;
+  opacity:0;animation:pop 1s 0.1s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+@keyframes pop{
+  from{opacity:0;transform:scale(0.6) translateY(-20px);}
+  to{opacity:1;transform:scale(1) translateY(0);}
+}
+.ring-spin{
+  position:absolute;inset:-8px;border-radius:50%;
+  border:2px solid transparent;
+  border-top-color:var(--gold);
+  border-right-color:rgba(245,194,0,0.35);
+  animation:spin 4s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.ring-p{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(245,194,0,0.22);
+  animation:rp 3s ease-in-out infinite;
+}
+.ring-p:nth-child(2){inset:-20px;animation-delay:0s;}
+.ring-p:nth-child(3){inset:-38px;animation-delay:1s;}
+.ring-p:nth-child(4){inset:-58px;animation-delay:2s;}
+@keyframes rp{0%,100%{opacity:0.55;transform:scale(1);}50%{opacity:0.1;transform:scale(1.05);}}
+.logo-img{
+  position:relative;z-index:2;
+  width:224px;height:224px;border-radius:50%;
+  object-fit:cover;
+  border:3.5px solid var(--gold);
+  box-shadow:
+    0 0 40px rgba(245,194,0,0.55),
+    0 0 90px rgba(245,194,0,0.28),
+    0 0 160px rgba(245,194,0,0.12);
+  animation:lglow 3s ease-in-out infinite;display:block;
+}
+@keyframes lglow{
+  0%,100%{box-shadow:0 0 40px rgba(245,194,0,0.55),0 0 90px rgba(245,194,0,0.28),0 0 160px rgba(245,194,0,0.12);}
+  50%{box-shadow:0 0 65px rgba(245,194,0,0.8),0 0 140px rgba(245,194,0,0.45),0 0 240px rgba(245,194,0,0.2);}
+}
+
+/* TITLE */
+.hero-title{
+  position:relative;z-index:1;
+  opacity:0;animation:rup 0.9s 0.4s ease forwards;
+  display:flex;flex-direction:column;align-items:center;gap:0;
+}
+@keyframes rup{from{opacity:0;transform:translateY(38px);}to{opacity:1;transform:translateY(0);}}
+
+.l1{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(22px,7vw,44px);
+  font-weight:400;
+  letter-spacing:18px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.55);
+  display:block;line-height:1;
+  text-indent:18px;
+}
+
+.l2-wrap{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  gap:0;
+}
+.l2-line{
+  width:40px;height:1.5px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+  flex-shrink:0;
+}
+.l2-line.r{background:linear-gradient(90deg,var(--gold),transparent);}
+
+.l2{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(54px,15vw,118px);
+  font-weight:700;
+  letter-spacing:-1px;
+  text-transform:uppercase;
+  color:var(--gold);
+  display:block;line-height:0.88;
+  position:relative;
+  -webkit-text-stroke:0px transparent;
+  text-shadow:
+    0 2px 0 rgba(196,144,0,0.8);
+  animation:tglow 3s ease-in-out infinite;
+  padding:0 16px;
+}
+
+.l2::before{
+  content:'KOLIK SATU';
+  position:absolute;inset:0;
+  font-family:'Oswald',sans-serif;
+  font-size:inherit;font-weight:700;letter-spacing:inherit;
+  text-transform:uppercase;
+  -webkit-text-stroke:1.5px rgba(245,194,0,0.35);
+  color:transparent;
+  transform:translateY(3px);
+  pointer-events:none;
+}
+
+.l3{
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(9px,2.2vw,13px);
+  font-weight:600;
+  letter-spacing:7px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.3);
+  display:block;line-height:1;
+  text-indent:10px;margin-top:14px;
+}
+
+@keyframes tglow{
+  0%,100%{text-shadow:0 2px 0 rgba(196,144,0,0.8),0 0 18px rgba(245,194,0,0.25),0 0 40px rgba(245,194,0,0.1);}
+  50%{text-shadow:0 2px 0 rgba(196,144,0,0.8),0 0 30px rgba(245,194,0,0.4),0 0 60px rgba(245,194,0,0.15);}
+}
+
+.hero-sub{
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(11px,3vw,14px);font-weight:700;
+  letter-spacing:5px;text-transform:uppercase;
+  color:var(--muted);margin:22px 0 14px;
+  opacity:0;animation:rup 0.9s 0.65s ease forwards;z-index:1;
+}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(245,194,0,0.07);
+  border:1px solid rgba(245,194,0,0.32);
+  border-radius:40px;padding:10px 22px;
+  font-family:'Montserrat',sans-serif;
+  font-size:10px;font-weight:800;
+  letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:46px;
+  box-shadow:0 0 24px rgba(245,194,0,0.1);
+  opacity:0;animation:rup 0.9s 0.8s ease forwards;z-index:1;
+}
+.bdot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 8px var(--gold);flex-shrink:0;
+  animation:blink 1.4s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 8px var(--gold);}50%{opacity:0.15;box-shadow:none;}}
+
+/* BUTTONS */
+.btn-stack{
+  display:flex;flex-direction:column;gap:13px;
+  width:100%;max-width:400px;
+  opacity:0;animation:rup 0.9s 1s ease forwards;z-index:1;
+}
+.btn{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  padding:18px 30px;border-radius:6px;
+  font-family:'Montserrat',sans-serif;
+  font-size:13px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;
+  text-decoration:none;border:none;cursor:pointer;overflow:hidden;
+  transition:transform 0.2s ease,box-shadow 0.2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(0.96)!important;}
+.btn::before{
+  content:'';position:absolute;top:0;left:-120%;
+  width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent);
+  transform:skewX(-15deg);pointer-events:none;
+}
+.btn:hover::before{animation:shimmer 0.55s ease forwards;}
+@keyframes shimmer{from{left:-120%;}to{left:130%;}}
+.bi{width:22px;height:22px;flex-shrink:0;}
+
+.btn-wa{
+  background:linear-gradient(135deg,#2ECC71,#1DA455);
+  color:#fff;font-weight:900;
+  box-shadow:0 5px 32px rgba(46,204,113,0.5),0 2px 8px rgba(0,0,0,0.4);
+}
+.btn-wa:hover{transform:translateY(-3px);box-shadow:0 10px 48px rgba(46,204,113,0.65),0 4px 16px rgba(0,0,0,0.4);}
+
+.btn-admin{
+  background:transparent;color:var(--gold);
+  border:1.5px solid rgba(245,194,0,0.5);
+  box-shadow:0 0 22px rgba(245,194,0,0.08),inset 0 0 22px rgba(245,194,0,0.03);
+}
+.btn-admin:hover{
+  transform:translateY(-3px);background:rgba(245,194,0,0.07);
+  border-color:var(--gold);color:var(--gold2);
+  box-shadow:0 0 44px rgba(245,194,0,0.28),inset 0 0 28px rgba(245,194,0,0.06);
+}
+
+.btn-insta{
+  background:linear-gradient(135deg,#f09433,#e6683c 30%,#dc2743 55%,#cc2366 80%,#bc1888);
+  color:#fff;
+  box-shadow:0 5px 30px rgba(220,39,67,0.42),0 2px 8px rgba(0,0,0,0.4);
+}
+.btn-insta:hover{transform:translateY(-3px);box-shadow:0 10px 46px rgba(220,39,67,0.6),0 4px 16px rgba(0,0,0,0.4);}
+
+.btn-tt{
+  background:#0d0d0d;color:#fff;
+  border:1.5px solid rgba(255,255,255,0.1);
+  box-shadow:0 5px 24px rgba(0,0,0,0.5);
+}
+.btn-tt:hover{
+  transform:translateY(-3px);border-color:rgba(105,201,208,0.55);
+  box-shadow:0 8px 40px rgba(105,201,208,0.32),0 4px 16px rgba(0,0,0,0.5);
+}
+
+/* STATS */
+.stats{
+  display:flex;width:100%;max-width:400px;
+  margin-top:46px;
+  border:1px solid rgba(245,194,0,0.18);
+  border-radius:8px;overflow:hidden;
+  background:rgba(245,194,0,0.025);
+  opacity:0;animation:rup 0.9s 1.15s ease forwards;z-index:1;
+}
+.stat{flex:1;padding:20px 6px;text-align:center;position:relative;}
+.stat+.stat::before{
+  content:'';position:absolute;left:0;top:18%;bottom:18%;
+  width:1px;background:rgba(245,194,0,0.15);
+}
+.stat-n{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(26px,6vw,36px);
+  font-weight:700;
+  color:var(--gold);display:block;line-height:1;
+  text-shadow:0 0 20px rgba(245,194,0,0.55);
+}
+.stat-l{
+  font-family:'Montserrat',sans-serif;
+  font-size:8px;font-weight:700;
+  letter-spacing:1.5px;color:var(--muted);
+  text-transform:uppercase;margin-top:5px;display:block;
+}
+
+/* COMMON */
+.sec{position:relative;z-index:2;}
+.eyebrow{
+  font-family:'Montserrat',sans-serif;
+  font-size:10px;font-weight:800;
+  letter-spacing:4px;color:var(--gold);
+  text-transform:uppercase;text-align:center;margin-bottom:8px;
+}
+.sec-h{
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(28px,7vw,50px);
+  font-weight:900;
+  letter-spacing:1px;text-align:center;
+  line-height:1;margin-bottom:44px;
+  text-transform:uppercase;
+}
+.sec-h span{color:var(--gold);text-shadow:0 0 30px rgba(245,194,0,0.4);}
+.divider{
+  position:relative;z-index:2;
+  width:80px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:0 auto 80px;
+  box-shadow:0 0 14px rgba(245,194,0,0.45);
+}
+
+/* FAST SALE */
+.fast-sale{padding:0 20px 80px;max-width:660px;margin:0 auto;}
+.fast-box{
+  background:linear-gradient(135deg,rgba(245,194,0,0.1),rgba(245,194,0,0.02));
+  border:1px solid rgba(245,194,0,0.28);
+  border-radius:14px;padding:50px 36px;
+  text-align:center;position:relative;overflow:hidden;
+}
+.fast-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent);
+  box-shadow:0 0 22px rgba(245,194,0,0.5);
+}
+.fast-box::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(245,194,0,0.06) 0%,transparent 65%);
+  pointer-events:none;
+}
+.fast-icon{font-size:54px;margin-bottom:18px;display:block;}
+.fast-box h2{
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(22px,6vw,38px);
+  font-weight:900;
+  letter-spacing:0.5px;margin-bottom:16px;line-height:1;
+  text-transform:uppercase;
+}
+.fast-box h2 span{color:var(--gold);text-shadow:0 0 20px rgba(245,194,0,0.55);}
+.fast-box p{
+  font-family:'Montserrat',sans-serif;
+  color:var(--text);font-size:15px;font-weight:500;
+  line-height:1.8;max-width:480px;margin:0 auto;letter-spacing:0.2px;
+}
+.fast-box p strong{color:var(--white);}
+
+/* REGIONS */
+.regions{padding:0 20px 80px;max-width:740px;margin:0 auto;}
+.regions-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px;}
+.region-pill{
+  display:flex;align-items:center;gap:11px;
+  background:var(--card);border:1px solid rgba(245,194,0,0.08);
+  border-radius:7px;padding:14px 16px;
+  font-family:'Montserrat',sans-serif;
+  font-size:11px;font-weight:700;
+  letter-spacing:0.5px;text-transform:uppercase;
+  color:var(--text);
+  transition:border-color .25s,background .25s,transform .25s,box-shadow .25s,color .25s;
+  opacity:0;transform:translateY(18px);
+}
+.region-pill.vis{opacity:1;transform:translateY(0);}
+.region-pill:hover{
+  border-color:rgba(245,194,0,0.45);background:rgba(245,194,0,0.05);
+  transform:translateY(-3px);box-shadow:0 6px 24px rgba(245,194,0,0.12);
+  color:var(--white);
+}
+.rdot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--gold);flex-shrink:0;
+  box-shadow:0 0 8px rgba(245,194,0,0.7);
+}
+
+/* FEATURES */
+.features{padding:0 20px 80px;max-width:660px;margin:0 auto;}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.feat-card{
+  background:var(--card);border:1px solid rgba(245,194,0,0.07);
+  border-radius:12px;padding:28px 22px;
+  position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+  opacity:0;transform:translateY(28px);
+}
+.feat-card.vis{opacity:1;transform:translateY(0);}
+.feat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.feat-card:hover{border-color:rgba(245,194,0,0.4);transform:translateY(-5px);box-shadow:0 14px 44px rgba(245,194,0,0.1);}
+.feat-card:hover::before{opacity:1;}
+.feat-em{font-size:34px;margin-bottom:14px;display:block;}
+.feat-name{
+  font-family:'Montserrat',sans-serif;
+  font-size:16px;font-weight:800;letter-spacing:0.5px;
+  color:var(--white);margin-bottom:8px;
+  text-transform:uppercase;
+}
+.feat-desc{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:500;color:var(--muted);line-height:1.65;}
+
+/* BOTTOM CTA */
+.bottom-cta{padding:0 20px 110px;max-width:520px;margin:0 auto;}
+.bottom-box{
+  background:linear-gradient(135deg,rgba(245,194,0,0.09),rgba(245,194,0,0.015));
+  border:1px solid rgba(245,194,0,0.22);
+  border-radius:16px;padding:56px 30px;
+  text-align:center;position:relative;overflow:hidden;
+}
+.bottom-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent);
+  box-shadow:0 0 22px rgba(245,194,0,0.5);
+}
+.bottom-box::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(245,194,0,0.07) 0%,transparent 65%);
+  pointer-events:none;
+}
+.bottom-box h2{
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(24px,7vw,42px);
+  font-weight:900;
+  letter-spacing:0.5px;margin-bottom:14px;line-height:1.05;
+  text-transform:uppercase;position:relative;z-index:1;
+}
+.bottom-box h2 span{color:var(--gold);text-shadow:0 0 20px rgba(245,194,0,0.55);}
+.bottom-box p{
+  font-family:'Montserrat',sans-serif;
+  color:var(--text);font-size:14px;font-weight:500;
+  letter-spacing:0.2px;margin-bottom:40px;line-height:1.8;
+  position:relative;z-index:1;
+}
+.bottom-btn-stack{display:flex;flex-direction:column;gap:13px;position:relative;z-index:1;}
+
+/* FOOTER */
+footer{
+  position:relative;z-index:2;
+  border-top:1px solid rgba(245,194,0,0.08);
+  padding:30px 20px;text-align:center;
+  font-family:'Montserrat',sans-serif;
+  font-size:10px;font-weight:700;
+  letter-spacing:2.5px;color:rgba(255,255,255,0.2);
+  text-transform:uppercase;
+}
+footer span{color:rgba(245,194,0,0.5);}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--gold3);border-radius:2px;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.vis{opacity:1;transform:translateY(0);}
+
+/* MOBILE */
+@media(max-width:480px){
+  .feat-grid{grid-template-columns:1fr;}
+  .regions-grid{grid-template-columns:1fr 1fr;}
+  .btn{font-size:11px;padding:16px 18px;letter-spacing:1.5px;}
+  .hero-title{letter-spacing:2px;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-fill"></div></div>
+<canvas id="bg"></canvas>
+<div id="pts"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+
+  <div class="logo-wrap">
+    <div class="ring-spin"></div>
+    <div class="ring-p"></div>
+    <div class="ring-p"></div>
+    <div class="ring-p"></div>
+    <img class="logo-img"
+      src="talgat.jpeg"
+      alt="AVTO KOLIK SATU"/>
+  </div>
+
+  <div class="hero-title">
+    <span class="l1">AVTO</span>
+    <div class="l2-wrap">
+      <div class="l2-line"></div>
+      <span class="l2">KOLIK SATU</span>
+      <div class="l2-line r"></div>
+    </div>
+    <span class="l3">Қазақстан • Онлайн Авто Базары</span>
+  </div>
+
+  <div class="hero-badge" style="margin-top:24px">
+    <div class="bdot"></div>
+    Барлық Регионда Жұмыс Істейміз
+  </div>
+
+  <div class="btn-stack">
+    <a href="https://whatsapp.com/channel/YOUR_CHANNEL_LINK" target="_blank" class="btn btn-wa">
+      <svg class="bi" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp Каналға Өту
+    </a>
+    <a href="https://wa.me/YOUR_PHONE_NUMBER" target="_blank" class="btn btn-admin">
+      <svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Админмен Байланыс
+    </a>
+    <a href="https://instagram.com/YOUR_INSTAGRAM" target="_blank" class="btn btn-insta">
+      <svg class="bi" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+      Instagram Парақшамыз
+    </a>
+    <a href="https://tiktok.com/@YOUR_TIKTOK" target="_blank" class="btn btn-tt">
+      <svg class="bi" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.21 8.21 0 004.79 1.52V6.76a4.85 4.85 0 01-1.02-.07z"/></svg>
+      TikTok Парақшамыз
+    </a>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-n" data-t="500">0</span>
+      <span class="stat-l">Машина+</span>
+    </div>
+    <div class="stat">
+      <span class="stat-n">24/7</span>
+      <span class="stat-l">Жұмыс</span>
+    </div>
+    <div class="stat">
+      <span class="stat-n" data-t="17">0</span>
+      <span class="stat-l">Регион</span>
+    </div>
+    <div class="stat">
+      <span class="stat-n">100%</span>
+      <span class="stat-l">Сенімді</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAST SALE -->
+<section class="sec fast-sale">
+  <div class="fast-box reveal">
+    <span class="fast-icon">⚡</span>
+    <h2>ТЕЗ УАҚЫТТА <span>КӨЛІК САТАМЫЗ</span></h2>
+    <p>
+      Машинаңызды сатқыңыз келе ме? <strong>Бізге хабарласыңыз</strong> —
+      тез және қолайлы бағада сатып береміз.
+      Барлық құжаттарды өзіміз рәсімдейміз.
+      Қазақстанның кез келген аймағынан <strong>қашықтан да жұмыс жасаймыз.</strong>
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- REGIONS -->
+<section class="sec regions">
+  <p class="eyebrow">Қызмет Аймағы</p>
+  <h2 class="sec-h">Барлық <span>Региондар</span></h2>
+  <div class="regions-grid" id="rGrid"></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FEATURES -->
+<section class="sec features">
+  <p class="eyebrow">Неліктен Біз?</p>
+  <h2 class="sec-h">Біздің <span>Артықшылығымыз</span></h2>
+  <div class="feat-grid">
+    <div class="feat-card reveal"><span class="feat-em">🚗</span><div class="feat-name">Кең Таңдау</div><div class="feat-desc">Барлық марка мен модельдер — бір арнада</div></div>
+    <div class="feat-card reveal"><span class="feat-em">⚡</span><div class="feat-name">Жылдам Сату</div><div class="feat-desc">Машинаңызды тез уақытта сатып беруге кепілдік береміз</div></div>
+    <div class="feat-card reveal"><span class="feat-em">✅</span><div class="feat-name">Тексерілген</div><div class="feat-desc">Әр хабарлама мұқият тексеріліп жарияланады</div></div>
+    <div class="feat-card reveal"><span class="feat-em">🗺️</span><div class="feat-name">Барлық Аймақ</div><div class="feat-desc">Қазақстанның 17 өңірінде тұрақты клиенттеріміз бар</div></div>
+    <div class="feat-card reveal"><span class="feat-em">💰</span><div class="feat-name">Тиімді Баға</div><div class="feat-desc">Нарықтағы ең қолайлы және әділ бағалар</div></div>
+    <div class="feat-card reveal"><span class="feat-em">🤝</span><div class="feat-name">Сенімді</div><div class="feat-desc">Мыңдаған мәміле жасаған тәжірибелі команда</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BOTTOM CTA -->
+<section class="sec bottom-cta">
+  <div class="bottom-box reveal">
+    <h2>АРМАНЫҢДАҒЫ <span>МАШИНАНЫ</span> ТАП</h2>
+    <p>
+      Каналға қосыл — жаңа машиналар күн сайын жарияланады.<br/>
+      Instagram және TikTok-та бізді бақыла!
+    </p>
+    <div class="bottom-btn-stack">
+      <a href="https://whatsapp.com/channel/YOUR_CHANNEL_LINK" target="_blank" class="btn btn-wa">
+        <svg class="bi" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Каналға Қосылу
+      </a>
+      <a href="https://instagram.com/YOUR_INSTAGRAM" target="_blank" class="btn btn-insta">
+        <svg class="bi" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        Instagram Парақшамыз
+      </a>
+      <a href="https://tiktok.com/@YOUR_TIKTOK" target="_blank" class="btn btn-tt">
+        <svg class="bi" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.21 8.21 0 004.79 1.52V6.76a4.85 4.85 0 01-1.02-.07z"/></svg>
+        TikTok Парақшамыз
+      </a>
+      <a href="https://wa.me/YOUR_PHONE_NUMBER" target="_blank" class="btn btn-admin">
+        <svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Админге Жаз
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>AVTO KOLIK SATU</span> &nbsp;•&nbsp; 2026 &nbsp;•&nbsp; Барлық Құқықтар Қорғалған
+</footer>
+
+<script>
+/* CANVAS BG */
+(function(){
+  const c=document.getElementById('bg'),ctx=c.getContext('2d');
+  let W,H,t=0;
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const sp=64,off=(t*0.22)%sp;
+    ctx.strokeStyle='rgba(245,194,0,0.055)';ctx.lineWidth=1;
+    for(let x=off;x<W+sp;x+=sp){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=off;y<H+sp;y+=sp){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    const cx=W/2,cy=H*1.12;
+    ctx.strokeStyle='rgba(245,194,0,0.025)';
+    for(let a=-65;a<=65;a+=13){
+      const r=a*Math.PI/180;
+      ctx.beginPath();ctx.moveTo(cx,cy);
+      ctx.lineTo(cx+Math.cos(r-Math.PI/2)*W*3,cy+Math.sin(r-Math.PI/2)*H*3);ctx.stroke();
+    }
+    t++;requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* PARTICLES */
+(function(){
+  const w=document.getElementById('pts');
+  for(let i=0;i<28;i++){
+    const p=document.createElement('div');p.className='pt';
+    const s=Math.random()*5+1;
+    p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;`
+      +`animation-duration:${Math.random()*10+8}s;animation-delay:${Math.random()*15}s;`;
+    w.appendChild(p);
+  }
+})();
+
+/* REGIONS */
+const REGIONS=[
+  'АЛМАТЫ Қ.','АСТАНА Қ.','ШЫМКЕНТ Қ.',
+  'АЛМАТЫ ОБЛ.','ЖАМБЫЛ ОБЛ.','ТҮРКІСТАН ОБЛ.',
+  'ҚАРАҒАНДЫ ОБЛ.','ШҚО','ПАВЛОДАР ОБЛ.',
+  'АҚМОЛА ОБЛ.','СҚО','ҚОСТАНАЙ ОБЛ.',
+  'БҚО','АТЫРАУ ОБЛ.','АҚТӨБЕ ОБЛ.',
+  'МАҢҒЫСТАУ ОБЛ.','ҚЫЗЫЛОРДА ОБЛ.'
+];
+const grid=document.getElementById('rGrid');
+REGIONS.forEach((name,i)=>{
+  const el=document.createElement('div');el.className='region-pill';
+  el.style.transition=`opacity .5s ${i*38}ms ease,transform .5s ${i*38}ms ease,border-color .25s,background .25s,box-shadow .25s,color .25s`;
+  el.innerHTML=`<div class="rdot"></div>${name}`;
+  grid.appendChild(el);
+});
+
+/* COUNTER */
+function counter(el,target){
+  let s=null,dur=1800;
+  function step(ts){
+    if(!s)s=ts;
+    const p=Math.min((ts-s)/dur,1),e=1-Math.pow(1-p,3);
+    el.textContent=Math.floor(e*target);
+    if(p<1)requestAnimationFrame(step);else el.textContent=target;
+  }
+  requestAnimationFrame(step);
+}
+const cObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){counter(e.target,+e.target.dataset.t);cObs.unobserve(e.target);}});
+},{threshold:0.5});
+document.querySelectorAll('.stat-n[data-t]').forEach(el=>cObs.observe(el));
+
+/* REVEAL */
+const rObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});
+},{threshold:0.07});
+document.querySelectorAll('.feat-card,.region-pill,.reveal').forEach(el=>rObs.observe(el));
+</script>
+</body>
+</html>
+
